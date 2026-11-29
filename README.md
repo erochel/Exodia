@@ -29,6 +29,11 @@ Les données saisies dans la version Claude ne passent pas toutes seules dans la
 Les données sont enregistrées sur le téléphone, dans l'application de l'écran d'accueil.
 Faites de temps en temps **Télécharger une sauvegarde** pour en garder une copie.
 
+## Écrans (v6 · thème Nuit dorée)
+
+Mois · **Revenus** · Dépenses (avec **recherche**) · **Charges** (frais fixes + crédits) · Épargne · Patrimoine.
+L'adresse `#revenus`, `#depenses`, `#charges`… ouvre directement l'onglet.
+
 ## Saisir une dépense à chaque paiement (Apple Pay)
 
 Un raccourci iPhone copie le montant et le commerçant à chaque paiement Apple Pay ;

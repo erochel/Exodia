@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#13203A">
+<meta name="theme-color" content="#0B0A10">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -17,34 +17,19 @@
 <meta name="apple-mobile-web-app-title" content="Exodia">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: one-column phone app — sticky month switcher, scrolling cards, fixed iOS-style tab bar */
+/* Layout: one-column phone app — sticky month switcher, scrolling cards, fixed iOS-style tab bar. Thème « Nuit dorée » : sombre, or */
 :root{
-  --bg:#EDF0F3; --surface:#FFFFFF; --surface-2:#E2E7ED; --fg:#111925; --muted:#5B6878; --line:#D9DFE6;
-  --accent:#1E4ED8; --accent-ink:#FFFFFF; --accent-soft:#DCE5FB;
-  --hero-bg:#13203A; --hero-fg:#F3F6FB; --hero-muted:#A7B4CA; --hero-track:#2A3A58;
-  --in:#13804A; --out:#C23B2A; --warn:#B7791F;
-  --c-rev:#13804A; --c-dep:#E2782A; --c-abo:#7B57E0; --c-fix:#178CA4; --c-epa:#2F6FD6;
-  --scrim:rgba(10,16,26,.42);
-  --font-display:"Bricolage Grotesque", ui-rounded, system-ui, sans-serif;
-  --font-body:"Figtree", -apple-system, system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0C1117; --surface:#161D26; --surface-2:#212A35; --fg:#E7ECF2; --muted:#92A0B1; --line:#27313D;
-  --accent:#7097FF; --accent-ink:#0A1022; --accent-soft:#1E2B48;
-  --hero-bg:#18264A; --hero-fg:#F3F6FB; --hero-muted:#A7B4CA; --hero-track:#2C3C63;
-  --in:#4CC38A; --out:#FF7B66; --warn:#F2B552;
-  --c-rev:#4CC38A; --c-dep:#F39A55; --c-abo:#A58CFF; --c-fix:#4CBED6; --c-epa:#7097FF;
-  --scrim:rgba(0,0,0,.6); color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --bg:#0C1117; --surface:#161D26; --surface-2:#212A35; --fg:#E7ECF2; --muted:#92A0B1; --line:#27313D;
-  --accent:#7097FF; --accent-ink:#0A1022; --accent-soft:#1E2B48;
-  --hero-bg:#18264A; --hero-fg:#F3F6FB; --hero-muted:#A7B4CA; --hero-track:#2C3C63;
-  --in:#4CC38A; --out:#FF7B66; --warn:#F2B552;
-  --c-rev:#4CC38A; --c-dep:#F39A55; --c-abo:#A58CFF; --c-fix:#4CBED6; --c-epa:#7097FF;
-  --scrim:rgba(0,0,0,.6); color-scheme:dark;
+  --bg:#0B0A10; --surface:#15131D; --surface-2:#211E2B; --fg:#EDEAF4; --muted:#A8A3B8; --line:#262233;
+  --accent:#E8C46A; --accent-ink:#0B0A10; --accent-soft:#2A2417; --badge-ink:#0B0A10; --tabbar:#110F17;
+  --hero-bg:#15131D; --hero-fg:#EDEAF4; --hero-muted:#A8A3B8; --hero-track:#262233;
+  --in:#7FD1A8; --out:#F08A70; --warn:#F5A65B;
+  --c-rev:#7FD1A8; --c-dep:#F5A65B; --c-abo:#B79CFF; --c-fix:#6FC3D8; --c-epa:#E8C46A;
+  --scrim:rgba(0,0,0,.65);
+  --font-display:"Sora", ui-rounded, system-ui, sans-serif;
+  --font-body:"Inter", -apple-system, system-ui, sans-serif;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -56,7 +41,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px 8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .top-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px}
-.brand{font-family:var(--font-display);font-weight:700;font-size:20px;letter-spacing:-.01em;flex:1;min-width:0}
+.brand{font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--accent);letter-spacing:-.01em;flex:1;min-width:0}
 .brand small{display:block;font-family:var(--font-body);font-weight:500;font-size:12px;color:var(--muted);letter-spacing:0}
 .mnav{display:flex;align-items:center;background:var(--surface);border-radius:999px;padding:3px}
 .mnav button{height:34px;min-width:34px;border-radius:999px;display:grid;place-items:center;font-size:20px;color:var(--muted)}
@@ -66,7 +51,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px;padding-block:6px calc(150px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 /* hero : où j'en suis */
-.hero{background:var(--hero-bg);color:var(--hero-fg);border-radius:22px;padding:18px 20px 18px;display:flex;flex-direction:column;gap:16px}
+.hero{background:var(--hero-bg);border:1px solid var(--line);color:var(--hero-fg);border-radius:22px;padding:18px 20px 18px;display:flex;flex-direction:column;gap:16px}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-muted)}
 .tl{display:flex;flex-direction:column;gap:6px}
 .tl-bar{position:relative;height:8px;border-radius:99px;background:var(--hero-track)}
@@ -77,7 +62,7 @@ main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px;p
 .lbl{font-size:15px;color:var(--hero-muted)}
 .big{font-family:var(--font-display);font-weight:700;font-size:clamp(42px,13vw,58px);line-height:1.02;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .big.neg{color:var(--out)}
-.perday{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--hero-track);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.perday{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--accent);color:var(--accent-ink);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .io{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--hero-track);padding-top:14px}
 .io span{display:block;font-size:13px;color:var(--hero-muted)}
 .io b{font-family:var(--font-display);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -87,7 +72,7 @@ main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px;p
 .sec-h h2{margin:0;font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:-.01em}
 .sec-h .tot{font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
 .link{color:var(--accent);font-weight:600;font-size:15px}
-.card{background:var(--surface);border-radius:18px;overflow:hidden}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 
 /* résumé façon Excel */
 .sum-row{display:flex;align-items:center;gap:12px;padding:13px 16px;width:100%;text-align:left}
@@ -111,7 +96,7 @@ main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px;p
 .row .amt.in{color:var(--in)}
 .row.off{opacity:.5}
 .row.done .t,.row.done .amt{color:var(--muted)}
-.badge{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;color:#fff}
+.badge{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;color:var(--badge-ink)}
 .chk{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:transparent;font-size:14px;font-weight:700}
 .chk.on{background:var(--in);border-color:var(--in);color:var(--surface)}
 .day{width:40px;flex:none;text-align:center;line-height:1.05}
@@ -128,7 +113,7 @@ details.card[open] summary::after{transform:rotate(90deg)}
 details.card[open] summary{border-bottom:1px solid var(--line)}
 
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpi{background:var(--surface);border-radius:18px;padding:14px 16px;min-width:0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-width:0}
 .kpi span{display:block;font-size:13px;color:var(--muted)}
 .kpi b{font-family:var(--font-display);font-size:24px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .kpi.wide{grid-column:1/-1}
@@ -145,8 +130,8 @@ details.card[open] summary{border-bottom:1px solid var(--line)}
 .chart .pos{fill:var(--in)} .chart .negb{fill:var(--out)} .chart .zero{stroke:var(--line)}
 .chart .sel{stroke:var(--fg);stroke-width:1.5}
 
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
-.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--tabbar);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:10.5px;letter-spacing:-.01em;white-space:nowrap;font-weight:600;color:var(--muted)}
 .tabs button svg{width:24px;height:24px}
 .tabs button[aria-current="page"]{color:var(--accent)}
@@ -227,8 +212,26 @@ details.card[open] summary{border-bottom:1px solid var(--line)}
 .paybtn span{flex:1}
 .paybtn small{display:block;font-weight:500;font-size:12px;opacity:.8}
 .kpi small{display:block;font-size:12px;color:var(--muted);margin-top:3px;font-weight:500}
-.kpi small.up{color:var(--out)} .kpi small.down{color:var(--in)}
-.chart .depb{fill:var(--c-dep)}
+.kpi small.up,.kpi small.bad{color:var(--out)} .kpi small.down,.kpi small.good{color:var(--in)}
+.cats.rev .bar i{background:var(--c-rev)} .cats.epa .bar i{background:var(--c-epa)}
+.chart .depb{fill:var(--c-dep)} .chart .revb{fill:var(--c-rev)}
+.ring-row{display:flex;align-items:center;gap:18px}
+.ring-row svg{flex:none}
+.ring-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ring-txt .big{font-size:clamp(30px,9vw,38px)}
+.ring-txt .perday{align-self:flex-start;margin-top:4px;font-size:13px;padding:4px 11px}
+.ring-txt small{font-size:12px;color:var(--hero-muted)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0}
+.tile span{font-size:12px;color:var(--muted)}
+.tile b{font-family:var(--font-display);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile small{font-size:12px;color:var(--muted)} .tile small.good{color:var(--in)} .tile small.bad{color:var(--out)}
+.searchbar{display:flex;align-items:center;gap:10px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--muted);font-size:15px;text-align:left}
+.searchbar svg{width:18px;height:18px;flex:none}
+.sres{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.sres-sum{display:flex;flex-direction:column;gap:2px;padding:0 4px}
+.sres-sum b{font-family:var(--font-display);font-size:24px;font-variant-numeric:tabular-nums}
+.sres-sum span{font-size:13px;color:var(--muted)}
 .bk-text{width:100%;min-height:150px;border:0;border-radius:16px;background:var(--surface);color:var(--fg);font:13px/1.4 ui-monospace,Menlo,monospace;padding:12px 14px;resize:vertical}
 .sheet h4{margin:18px 4px 8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .banner{background:var(--accent-soft);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:14px}
@@ -252,9 +255,9 @@ details.card[open] summary{border-bottom:1px solid var(--line)}
 
 <nav class="tabs" id="tabs" hidden><div class="tabs-in">
   <button data-tab="mois"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Mois</button>
+  <button data-tab="rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7 9l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Revenus</button>
   <button data-tab="dep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Dépenses</button>
-  <button data-tab="abo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>Frais fixes</button>
-  <button data-tab="fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Crédits</button>
+  <button data-tab="chg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>Charges</button>
   <button data-tab="epa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/><path d="M14 8h4v4"/></svg>Épargne</button>
   <button data-tab="patri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M5 9v9M10 9v9M14 9v9M19 9v9"/><path d="M3 20h18"/></svg>Patrimoine</button>
 </div></nav>
@@ -508,7 +511,9 @@ function render(){
   if(!ready){view.innerHTML=settled?welcomeHTML():'<div class="loading">Connexion à vos comptes…</div>';return}
   $('#mLabel').textContent=monthName(cur);
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));
-  view.innerHTML=({mois:viewMois,dep:viewDep,abo:viewAbo,fix:viewFix,epa:viewEpa,patri:viewPatri})[tab]();
+  if(tab==='abo'||tab==='fix')tab='chg';
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));
+  view.innerHTML=({mois:viewMois,rev:viewRev,dep:viewDep,chg:viewChg,epa:viewEpa,patri:viewPatri})[tab]();
 }
 function welcomeHTML(){return `
   <section class="welcome">
@@ -538,6 +543,7 @@ function viewMois(){
   const pct=Math.min(100,Math.max(0,dayN/total*100));
   const perDay=state==='past'?null:c.restant/Math.max(1,state==='now'?left:total);
   const prevName=mLow(addMonth(cur,-1));
+  const pDep=calc(addMonth(cur,-1)).tDep,dDep=pDep?Math.round((c.tDep-pDep)/pDep*100):0;
   const showBanner=S.settings.v!==2;
   const deps=mo.depenses||[],byCat={};deps.forEach(d=>{const k=d.cat||'Autre';byCat[k]=(byCat[k]||0)+num(d.amount)});
   const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).slice(0,5),cmax=cats[0]?cats[0][1]:1;
@@ -559,21 +565,28 @@ function viewMois(){
   ${state==='now'?payBtn():''}
   ${showBanner?`<div class="banner"><p>Votre fichier « Suivi 2026 » se lit maintenant correctement. Réimportez-le pour remplacer les données actuelles.</p><button class="link" data-act="import">Importer</button></div>`:''}
   <section class="hero">
-    <div class="tl">
-      <div class="eyebrow">${MONTHS[parseKey(cur).m-1]} · du ${fmtD(start)} au ${fmtD(end)}</div>
-      <div class="tl-bar">${state!=='future'?`<i style="width:${pct}%"></i>`:''}${state==='now'?`<b style="left:${pct}%"></b>`:''}</div>
-      <div class="tl-l"><span>${state==='now'?`<strong>Jour ${dayN}</strong> sur ${total}`:state==='past'?'Période terminée':'Période à venir'}</span><span>${state==='now'?`encore <strong>${left} jour${left>1?'s':''}</strong>`:total+' jours'}</span></div>
-    </div>
-    <div>
-      <div class="lbl">${state==='past'?'Restant en fin de période':state==='future'?'Restant prévu':'Il vous reste pour finir le mois'}</div>
-      <div class="big ${c.restant<0?'neg':''}">${eur(c.restant)}</div>
-      ${perDay!=null?`<div class="perday">${perDay>=0?'soit '+eur(perDay)+' par jour':'Dépassement de '+eur(-c.restant)}</div>`:''}
-    </div>
-    <div class="io">
-      <div><span>${state==='past'?'Revenus du mois':'Sur le compte aujourd’hui'}</span><b>${eur(state==='past'?c.rev:c.soldeAuj)}</b></div>
-      <div><span>Prélèvements à venir</span><b>${eur(c.aVenir)}</b></div>
+    <div class="eyebrow">${MONTHS[parseKey(cur).m-1]} · du ${fmtD(start)} au ${fmtD(end)}</div>
+    <div class="ring-row">
+      <svg role="img" aria-label="${state==='now'?'Jour '+dayN+' sur '+total:state==='past'?'Période terminée':'Période à venir'}" width="116" height="116" viewBox="0 0 124 124">
+        <circle cx="62" cy="62" r="52" fill="none" style="stroke:var(--hero-track)" stroke-width="10"/>
+        ${pct>0?`<circle cx="62" cy="62" r="52" fill="none" style="stroke:var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(326.7*pct/100).toFixed(1)} 326.7" transform="rotate(-90 62 62)"/>`:''}
+        <text x="62" y="${state==='now'?58:68}" text-anchor="middle" style="fill:var(--hero-fg);font-family:var(--font-display)" font-size="${state==='now'?26:17}" font-weight="700">${state==='now'?'J'+dayN:state==='past'?'Terminé':'À venir'}</text>
+        ${state==='now'?`<text x="62" y="80" text-anchor="middle" style="fill:var(--hero-muted);font-family:var(--font-body)" font-size="12">sur ${total}</text>`:''}
+      </svg>
+      <div class="ring-txt">
+        <span class="lbl">${state==='past'?'Restant final':state==='future'?'Restant prévu':'Il vous reste'}</span>
+        <span class="big ${c.restant<0?'neg':''}">${eur(c.restant)}</span>
+        ${perDay!=null?`<span class="perday">${perDay>=0?eur(perDay)+' / jour':'Dépassement de '+eur(-c.restant)}</span>`:''}
+        <small>${state==='now'?`encore ${left} jour${left>1?'s':''} · jusqu’au ${fmtD(end)}`:state==='past'?'au '+fmtD(end):'à partir du '+fmtD(start)}</small>
+      </div>
     </div>
   </section>
+  <div class="tiles">
+    <button class="tile" data-act="sum" data-k="dep"><span>Dépenses</span><b>${eur(c.tDep)}</b>${pDep?`<small class="${dDep>0?'bad':'good'}">${dDep>0?'+':dDep<0?'−':''}${Math.abs(dDep)} % vs ${MSHORT[parseKey(addMonth(cur,-1)).m-1]}</small>`:'<small>courantes</small>'}</button>
+    <button class="tile" data-act="sum" data-k="chg"><span>Charges</span><b>${eur(c.tAbo+c.tFix)}</b><small>frais fixes et crédits</small></button>
+    <button class="tile" data-act="sum" data-k="epa"><span>Épargne</span><b>${eur(c.tEpa)}</b>${c.rev>0&&c.tEpa>0?`<small class="good">${Math.round(c.tEpa/c.rev*100)} % des revenus</small>`:'<small>mise de côté</small>'}</button>
+    <button class="tile" data-act="sum" data-k="rev"><span>${state==='past'?'Revenus':'Sur le compte'}</span><b>${eur(state==='past'?c.rev:c.soldeAuj)}</b><small>${state==='past'?'du mois':'aujourd’hui'}</small></button>
+  </div>
 
   <section class="sec">
     <div class="sec-h"><h2>Résumé du mois</h2></div>
@@ -591,17 +604,6 @@ function viewMois(){
     ${c.paid.length?`<details class="card"><summary>Déjà prélevés (${c.paid.length})<span class="v">${eur(sum(c.paid))}</span></summary>${c.paid.map(i=>itemRow(i,true)).join('')}</details>`:''}
   </section>
 
-  <section class="sec">
-    <div class="sec-h"><h2>Revenus</h2><button class="link" data-act="add-rev">Ajouter</button></div>
-    <div class="card">
-      <button class="row" data-act="edit-compte">${badge('var(--accent)','€')}
-        <div class="main"><div class="t">Reste du mois précédent</div><div class="s">${c.reporte?'Reporté automatiquement de '+prevName:'Saisi manuellement'}</div></div>
-        <div class="amt">${eur(c.compte)}</div></button>
-      ${(mo.revenus||[]).map(r=>`<button class="row" data-act="edit-rev" data-id="${r.id}">${badge('var(--c-rev)',initials(r.cat))}
-        <div class="main"><div class="t">${esc(r.label?r.cat+' '+r.label:r.cat)}</div>${r.label?'':''}</div>
-        <div class="amt in">+${eur(r.amount)}</div></button>`).join('')}
-    </div>
-  </section>
 
   ${Object.keys(S.settings.budgets||{}).length?`<section class="sec"><div class="sec-h"><h2>Budgets</h2><button class="link" data-act="tab" data-k="dep">Gérer</button></div>
     <div class="card cats">${catRows(cur,{budgetsOnly:true,limit:5})}</div></section>`:''}
@@ -634,6 +636,7 @@ function viewDep(){
   const prevK=addMonth(cur,-1),ptot=sum(M(prevK).depenses||[]),dp=ptot?Math.round((tot-ptot)/ptot*100):null,B=S.settings.budgets||{};
   const btot=sum(Object.keys(B),c=>B[c]);
   return `
+  <button class="searchbar" data-act="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Rechercher une dépense</button>
   ${cur===curBudgetKey()?payBtn():''}
   <div class="kpis"><div class="kpi"><span>Dépensé en ${mLow(cur)}</span><b>${eur(tot)}</b>${dp!=null?`<small class="${dp>0?'up':dp<0?'down':''}">${dp>0?'+':dp<0?'−':''}${Math.abs(dp)} % par rapport à ${mLow(prevK)} (${eur(ptot)})</small>`:''}</div>
   <div class="kpi"><span>${btot?'Budgets du mois':'Nombre de dépenses'}</span><b>${btot?eur(btot):deps.length}</b>${btot?`<small>${eur(Math.max(0,btot-sum(Object.keys(B),c=>Math.min(num(B[c]),depByCat(cur)[c]||0))))} encore disponibles</small>`:''}</div></div>
@@ -649,7 +652,7 @@ function viewDep(){
   ${ytot?`<section class="sec"><div class="sec-h"><h2>Dépenses ${y} mois par mois</h2><span class="tot">${eur(ytot)}</span></div>${depYearChart()}</section>
   <section class="sec"><div class="sec-h"><h2>Sur l'année ${y}</h2><span class="tot">moy. ${eur(ytot/Math.max(1,new Set(Object.keys(S.months).filter(k=>k.startsWith(y+'-')&&(S.months[k].depenses||[]).length)).size))}/mois</span></div><div class="card cats">${catBars(yr)}</div></section>`:''}`;
 }
-function recurringView(list,src,title,addLbl,emptyTxt,color){
+function recurringView(list,src,title,addLbl,emptyTxt,color,opts={}){
   const live=list.filter(a=>a.freq==='a'||!a.to||a.to>=cur),old=list.filter(a=>!live.includes(a));
   const items=calc(cur).items.filter(i=>i.src===src),ce=sum(items);
   const mens=sum(live.filter(a=>a.freq!=='a'&&active(a,cur)),a=>amtFor(a,cur)),ann=sum(live.filter(a=>a.freq==='a'));
@@ -659,13 +662,64 @@ function recurringView(list,src,title,addLbl,emptyTxt,color){
     <div class="s">${esc(a.cat||'')} · ${a.freq==='a'?'en '+MONTHS[(a.month||1)-1].toLowerCase():'le '+a.day}${old.includes(a)?' · arrêté':''}</div></div>
     <div class="amt">${eur(diff?m:a.amount)}${diff?`<small>au lieu de ${eur(a.amount)}</small>`:''}</div></button>`};
   return `
-  <div class="kpis"><div class="kpi"><span>En ${mLow(cur)}</span><b>${eur(ce)}</b></div><div class="kpi"><span>Sur 12 mois</span><b>${eur(mens*12+ann)}</b></div></div>
+  ${opts.noKpi?'':`<div class="kpis"><div class="kpi"><span>En ${mLow(cur)}</span><b>${eur(ce)}</b></div><div class="kpi"><span>Sur 12 mois</span><b>${eur(mens*12+ann)}</b></div></div>`}
   <section class="sec"><div class="sec-h"><h2>${title}</h2><button class="link" data-act="add-${src}">${addLbl}</button></div>
   <div class="card">${live.length?[...live].sort((a,b)=>(a.day||0)-(b.day||0)).map(row).join(''):`<div class="empty">${emptyTxt}</div>`}</div></section>
-  ${old.length?`<section class="sec"><div class="sec-h"><h2>Arrêtés</h2></div><div class="card">${old.map(row).join('')}</div></section>`:''}`;
+  ${old.length?(opts.noKpi?`<details class="card"><summary>${opts.oldTitle||'Arrêtés'} (${old.length})<span class="v">${eur(sum(old))}/mois</span></summary>${old.map(row).join('')}</details>`:`<section class="sec"><div class="sec-h"><h2>${opts.oldTitle||'Arrêtés'}</h2></div><div class="card">${old.map(row).join('')}</div></section>`):''}`;
 }
 const viewAbo=()=>recurringView(S.settings.abos,'abo','Frais fixes & abonnements','Ajouter','Aucun frais fixe. Touchez + pour ajouter un abonnement.','--c-abo');
 const viewFix=()=>recurringView(S.settings.fixes,'fix','Crédits & assurances','Ajouter','Aucun crédit ni assurance. Touchez + pour en ajouter.','--c-fix');
+function viewChg(){
+  const c=calc(cur),live=[...S.settings.abos,...S.settings.fixes].filter(a=>a.freq==='a'||!a.to||a.to>=cur);
+  const year=sum(live.filter(a=>a.freq!=='a'&&active(a,cur)),a=>amtFor(a,cur))*12+sum(live.filter(a=>a.freq==='a'));
+  return `
+  <div class="kpis"><div class="kpi"><span>Charges en ${mLow(cur)}</span><b>${eur(c.tAbo+c.tFix)}</b><small>frais fixes ${eur(c.tAbo)} · crédits ${eur(c.tFix)}</small></div>
+  <div class="kpi"><span>Sur 12 mois</span><b>${eur(year)}</b><small>soit ${eur(year/12)} par mois</small></div></div>
+  ${recurringView(S.settings.abos,'abo','Frais fixes & abonnements','Ajouter','Aucun frais fixe. Touchez Ajouter pour un abonnement.','--c-abo',{noKpi:true,oldTitle:'Abonnements arrêtés'})}
+  ${recurringView(S.settings.fixes,'fix','Crédits & assurances','Ajouter','Aucun crédit ni assurance. Touchez Ajouter pour en créer un.','--c-fix',{noKpi:true,oldTitle:'Crédits et assurances terminés'})}`;
+}
+/* ---------- Revenus ---------- */
+function viewRev(){
+  const mo=M(cur),c=calc(cur),prevK=addMonth(cur,-1),pr=calc(prevK).rev,dp=pr?Math.round((c.rev-pr)/pr*100):null;
+  const {y}=parseKey(cur),yr={};for(let m=1;m<=12;m++)(M(keyOf(y,m)).revenus||[]).forEach(r=>{yr[r.cat||'Autre']=(yr[r.cat||'Autre']||0)+num(r.amount)});
+  const ytot=Object.values(yr).reduce((a,b)=>a+b,0),nm=new Set(Object.keys(S.months).filter(k=>k.startsWith(y+'-')&&(S.months[k].revenus||[]).length)).size;
+  return `
+  <div class="kpis"><div class="kpi"><span>Revenus en ${mLow(cur)}</span><b>${eur(c.rev)}</b>${dp!=null?`<small class="${dp>=0?'good':'bad'}">${dp>0?'+':dp<0?'−':''}${Math.abs(dp)} % par rapport à ${mLow(prevK)} (${eur(pr)})</small>`:''}</div>
+  <div class="kpi"><span>Disponible ce mois</span><b>${eur(c.compte+c.rev)}</b><small>revenus + report de ${mLow(prevK)}</small></div></div>
+  <section class="sec"><div class="sec-h"><h2>Revenus du mois</h2><button class="link" data-act="add-rev">Ajouter</button></div>
+    <div class="card">
+      <button class="row" data-act="edit-compte">${badge('var(--accent)','€')}
+        <div class="main"><div class="t">Reste du mois précédent</div><div class="s">${c.reporte?'Reporté automatiquement de '+mLow(prevK):'Saisi manuellement'}</div></div>
+        <div class="amt">${eur(c.compte)}</div></button>
+      ${(mo.revenus||[]).map(r=>`<button class="row" data-act="edit-rev" data-id="${r.id}">${badge('var(--c-rev)',initials(r.cat))}
+        <div class="main"><div class="t">${esc(r.label?r.cat+' '+r.label:r.cat)}</div>${r.label?`<div class="s">${esc(r.cat||'')}</div>`:''}</div>
+        <div class="amt in">+${eur(r.amount)}</div></button>`).join('')||'<div class="empty">Aucun revenu saisi pour ce mois. Touchez + pour ajouter votre salaire.</div>'}
+    </div></section>
+  ${ytot?`<section class="sec"><div class="sec-h"><h2>Revenus ${y} mois par mois</h2><span class="tot">${eur(ytot)}</span></div>${depYearChart('revenus','revb','Revenus')}</section>
+  <section class="sec"><div class="sec-h"><h2>Sur l'année ${y}</h2><span class="tot">moy. ${eur(ytot/Math.max(1,nm))}/mois</span></div><div class="card cats rev">${catBars(yr)}</div></section>`:''}`;
+}
+/* ---------- Recherche dans les dépenses ---------- */
+function searchDeps(q){
+  const n=norm(q);if(n.length<2)return null;const res=[];
+  Object.keys(S.months).forEach(k=>(S.months[k].depenses||[]).forEach(d=>{if(norm(d.label).includes(n)||norm(d.cat).includes(n))res.push({...d,k})}));
+  return res.sort((a,b)=>(b.k+(b.date||'')).localeCompare(a.k+(a.date||'')));
+}
+function drawSearch(q){
+  const box=$('#sres');if(!box)return;const r=searchDeps(q);
+  if(!r){box.innerHTML='<p class="hint">Tapez au moins 2 lettres : un commerçant (Carrefour), un libellé ou une catégorie (Essence).</p>';return}
+  if(!r.length){box.innerHTML='<p class="hint">Aucune dépense ne correspond.</p>';return}
+  const byY={};r.forEach(x=>{const y=x.k.slice(0,4);byY[y]=(byY[y]||0)+num(x.amount)});
+  box.innerHTML=`<div class="sres-sum"><b>${eur(sum(r))}</b><span>${r.length} dépense${r.length>1?'s':''} · ${Object.entries(byY).map(([y,v])=>y+' : '+eur(v)).join(' · ')}</span></div>
+    <div class="card">${r.slice(0,40).map(x=>`<button type="button" class="row" data-act="goto-dep" data-k="${x.k}">${badge('var(--c-dep)',initials(x.cat))}
+      <div class="main"><div class="t">${esc(x.label||x.cat)}</div><div class="s">${esc(x.cat||'')} · ${x.date?fmtD(fromIso(x.date))+' '+x.date.slice(0,4):monthName(x.k).toLowerCase()}</div></div>
+      <div class="amt">${eur(x.amount)}</div></button>`).join('')}</div>${r.length>40?`<p class="hint">Les 40 plus récentes sur ${r.length}.</p>`:''}`;
+}
+function openSearch(){
+  openForm({title:'Rechercher',saveLabel:'Fermer',after:'<div id="sres" class="sres"></div>',
+    fields:[{k:'q',label:'Dépense',placeholder:'Commerçant ou catégorie'}],
+    onChange:(e,frm)=>drawSearch(frm.querySelector('[name=q]').value),onSave:()=>null});
+  drawSearch('');
+}
 function viewEpa(){
   const pl=S.settings.placements,mo=M(cur),ex=mo.epargne||[],{y}=parseKey(cur),yr={};
   for(let m=1;m<=12;m++)(M(keyOf(y,m)).epargne||[]).forEach(d=>{yr[d.cat||'Autre']=(yr[d.cat||'Autre']||0)+num(d.amount)});
@@ -675,7 +729,7 @@ function viewEpa(){
   <section class="sec"><div class="sec-h"><h2>Versements du mois</h2><button class="link" data-act="add-ex">Ajouter</button></div>
   <div class="card">${ex.length?ex.map(x=>`<button class="row" data-act="edit-ex" data-id="${x.id}">${badge('var(--c-epa)',initials(x.cat))}
     <div class="main"><div class="t">${esc(x.cat||'Autre')}</div>${x.label||x.accId?`<div class="s">${esc([x.label,accName(x.accId)].filter(Boolean).join(' · '))}</div>`:''}</div><div class="amt">${eur(x.amount)}</div></button>`).join(''):'<div class="empty">Aucun versement sur cette période.</div>'}</div></section>
-  ${ytot?`<section class="sec"><div class="sec-h"><h2>Cumul ${y} par support</h2></div><div class="card cats">${catBars(yr).replaceAll('var(--c-dep)','var(--c-epa)')}</div></section>`:''}
+  ${ytot?`<section class="sec"><div class="sec-h"><h2>Cumul ${y} par support</h2></div><div class="card cats epa">${catBars(yr)}</div></section>`:''}
   <section class="sec"><div class="sec-h"><h2>Patrimoine</h2><button class="link" data-act="tab" data-k="patri">Ouvrir</button></div>
   <div class="card"><button class="row" data-act="tab" data-k="patri">${badge('var(--c-epa)','€')}
     <div class="main"><div class="t">Livrets, épargne salariale, placements</div><div class="s">${S.settings.placements.length} compte${S.settings.placements.length>1?'s':''} suivi${S.settings.placements.length>1?'s':''}</div></div>
@@ -720,7 +774,7 @@ function closeSheet(){wrap.hidden=true;sheet.innerHTML=''}
 wrap.addEventListener('click',e=>{if(e.target===wrap)closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!wrap.hidden)closeSheet()});
 const amtStr=v=>v==null||v===''?'':String(v).replace('.',',');
-function openForm({title,fields,onSave,onDelete,hint,suggest,onChange}){
+function openForm({title,fields,onSave,onDelete,hint,suggest,onChange,after,saveLabel}){
   const useApp=kbMode()==='app';
   const f=fields.map(x=>{
     const id='f_'+x.k;let input;
@@ -731,14 +785,14 @@ function openForm({title,fields,onSave,onDelete,hint,suggest,onChange}){
     else input=`<input id="${id}" name="${x.k}" type="${x.type}" autocomplete="off" placeholder="${esc(x.placeholder||'')}" value="${esc(x.value??'')}">`;
     return `<div class="field" data-k="${x.k}"><label for="${id}">${esc(x.label)}</label>${input}</div>`}).join('');
   sheet.innerHTML=`<div class="grab"></div><h3>${esc(title)}<button type="button" data-close>Annuler</button></h3>
-    <form id="frm" novalidate><div class="fields">${f}</div>${suggest?'<div class="chips" id="chips"></div>':''}${useApp&&fields.some(x=>x.type==='amount')?'<div class="pad" id="pad">'+['1','2','3','4','5','6','7','8','9',',','0','del'].map(k=>`<button type="button" data-key="${k}" aria-label="${k==='del'?'Effacer':k}">${k==='del'?'⌫':k}</button>`).join('')+'</div>':''}${useApp&&fields.some(x=>!x.type||x.type==='text')?'<div class="kb" id="kb" hidden></div>':''}${hint?`<p class="hint">${esc(hint)}</p>`:''}
-    <div class="btns"><button class="btn" type="submit">Enregistrer</button>${onDelete?'<button class="btn danger" type="button" id="delBtn">Supprimer</button>':''}</div></form>`;
+    <form id="frm" novalidate><div class="fields">${f}</div>${after||''}${suggest?'<div class="chips" id="chips"></div>':''}${useApp&&fields.some(x=>x.type==='amount')?'<div class="pad" id="pad">'+['1','2','3','4','5','6','7','8','9',',','0','del'].map(k=>`<button type="button" data-key="${k}" aria-label="${k==='del'?'Effacer':k}">${k==='del'?'⌫':k}</button>`).join('')+'</div>':''}${useApp&&fields.some(x=>!x.type||x.type==='text')?'<div class="kb" id="kb" hidden></div>':''}${hint?`<p class="hint">${esc(hint)}</p>`:''}
+    <div class="btns"><button class="btn" type="submit">${esc(saveLabel||'Enregistrer')}</button>${onDelete?'<button class="btn danger" type="button" id="delBtn">Supprimer</button>':''}</div></form>`;
   wrap.hidden=false;
   const frm=$('#frm');
   const vals=()=>Object.fromEntries(new FormData(frm).entries());
   const vis=()=>{const v=vals();fields.forEach(x=>{if(x.showIf)sheet.querySelector(`.field[data-k="${x.k}"]`).hidden=!x.showIf(v)})};
   frm.addEventListener('change',vis);vis();
-  if(onChange)frm.addEventListener('change',e=>onChange(e,frm));
+  if(onChange){frm.addEventListener('change',e=>onChange(e,frm));frm.addEventListener('input',e=>onChange(e,frm))}
   /* pavé numérique et clavier AZERTY intégrés : ne dépendent pas du clavier de l'iPhone */
   const pad=$('#pad'),kb=$('#kb'),ins=[...frm.querySelectorAll('input[data-pad],input[data-kb]')];let target=null,layer='a',shift=false;
   const KB={a:[['a','z','e','r','t','y','u','i','o','p'],['q','s','d','f','g','h','j','k','l','m'],['shift','w','x','c','v','b','n',"'",'del'],['123','-','space','.','ok']],
@@ -882,12 +936,12 @@ function formBudget(cat){
     onSave:v=>{const c=cat||v.cat;if(!c)return'Choisissez une catégorie';const t=String(v.amount).trim();if(t==='')delete B[c];else B[c]=num(t);commit('settings')},
     onDelete:!isNew&&B[cat]!=null?()=>{delete B[cat];commit('settings')}:null});
 }
-function depYearChart(){
-  const {y}=parseKey(cur),vals=[];for(let m=1;m<=12;m++)vals.push(sum(M(keyOf(y,m)).depenses||[]));
+function depYearChart(list='depenses',cls='depb',what='Dépenses'){
+  const {y}=parseKey(cur),vals=[];for(let m=1;m<=12;m++)vals.push(sum(M(keyOf(y,m))[list]||[]));
   const max=Math.max(1,...vals),W=336,H=130,top=14,bot=22,ih=H-top-bot,bw=W/12;
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dépenses de chaque mois en ${y}">`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${what} de chaque mois en ${y}">`;
   vals.forEach((v,i)=>{const h=Math.max(1.5,v/max*ih),k=keyOf(y,i+1);
-    s+=`<rect class="depb ${k===cur?'sel':''}" x="${i*bw+bw*.2}" y="${top+ih-h}" width="${bw*.6}" height="${h}" rx="3" data-act="goto" data-k="${k}" style="cursor:pointer"><title>${MONTHS[i]} : ${eur(v)}</title></rect>`;
+    s+=`<rect class="${cls} ${k===cur?'sel':''}" x="${i*bw+bw*.2}" y="${top+ih-h}" width="${bw*.6}" height="${h}" rx="3" data-act="goto" data-k="${k}" style="cursor:pointer"><title>${MONTHS[i]} : ${eur(v)}</title></rect>`;
     s+=`<text class="lbl2" x="${i*bw+bw/2}" y="${H-6}" text-anchor="middle" style="${k===cur?'font-weight:700;fill:var(--fg)':''}">${MONTHS[i][0]}</text>`});
   return `<div class="chart">${s}<line class="zero" x1="0" x2="${W}" y1="${top+ih}" y2="${top+ih}"/></svg></div>`;
 }
@@ -1100,6 +1154,8 @@ document.addEventListener('click',e=>{
   switch(a){
     case'import':$('#fileIn').click();break;
     case'restore':openRestore();break;
+    case'search':openSearch();break;
+    case'goto-dep':cur=b.dataset.k;tab='dep';closeSheet();render();window.scrollTo(0,0);break;
     case'pay':pastePayment();break;
     case'budget':formBudget(b.dataset.cat);break;
     case'budget-new':formBudget(null);break;
@@ -1118,18 +1174,18 @@ document.addEventListener('click',e=>{
     case'edit-item':{const src=b.dataset.src;if(src==='pl')formAcc(find(S.settings.placements));else formRecurring(src,find(S.settings[src==='abo'?'abos':'fixes']));break}
     case'goto':cur=b.dataset.k;render();break;
     case'tab':tab=b.dataset.k;render();window.scrollTo(0,0);break;
-    case'sum':{const k=b.dataset.k;if(k==='compte')formCompte();else if(k==='rev')document.querySelector('[data-act=edit-compte]')?.scrollIntoView({behavior:'smooth',block:'center'});else{tab=k;render();window.scrollTo(0,0)}break}
+    case'sum':{const k=b.dataset.k;if(k==='compte')formCompte();else{tab=k==='abo'||k==='fix'?'chg':k;render();window.scrollTo(0,0)}break}
     case'toggle-paid':{const it=calc(cur).items.find(i=>i.id===id);if(!it)break;const m=ensureMonth(cur);m.paid[id]=!isPaid(cur,it);commit(cur);break}
   }
 });
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();window.scrollTo(0,0)});
-$('#fab').onclick=()=>({mois:()=>formRev(),dep:()=>formDep(),abo:()=>formRecurring('abo'),fix:()=>formRecurring('fix'),epa:()=>formEx(),patri:()=>formAcc(null,'reg')})[tab]();
+$('#fab').onclick=()=>({mois:()=>formRev(),rev:()=>formRev(),chg:()=>formRecurring('abo'),dep:()=>formDep(),abo:()=>formRecurring('abo'),fix:()=>formRecurring('fix'),epa:()=>formEx(),patri:()=>formAcc(null,'reg')})[tab]();
 $('#prevM').onclick=()=>{cur=addMonth(cur,-1);render()};
 $('#nextM').onclick=()=>{cur=addMonth(cur,1);render()};
 $('#mLabel').onclick=()=>{cur=curBudgetKey();render()};
 $('#menuBtn').onclick=openMenu;
 
-{const h=(location.hash||'').slice(1).toLowerCase(),map={mois:'mois',depenses:'dep',fraisfixes:'abo',credits:'fix',epargne:'epa',patrimoine:'patri'};if(map[h])tab=map[h]}
+{const h=(location.hash||'').slice(1).toLowerCase(),map={mois:'mois',revenus:'rev',depenses:'dep',charges:'chg',fraisfixes:'chg',credits:'chg',epargne:'epa',patrimoine:'patri'};if(map[h])tab=map[h]}
 loadLocal();normalizeSettings();
 if(S.settings)settled=true;
 render();
